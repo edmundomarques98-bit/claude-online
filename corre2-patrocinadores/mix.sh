@@ -23,5 +23,5 @@ while read a b d; do
 done <<< "$SEG"
 ffmpeg -v error -y -i vo.wav -filter_complex "${F}${M}amix=inputs=$i:normalize=0,apad=whole_dur=43.4,atrim=0:43.4[v]" -map "[v]" vo_placed.wav
 ffmpeg -v error -y -i vo_placed.wav -i music.wav -filter_complex "[0:a]highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=5:release=120,volume=1.6,asplit[v1][v2];[1:a]volume=0.55[m];[m][v2]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[md];[v1][md]amix=inputs=2:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[o]" -map "[o]" -ar 44100 -ac 2 mixed.wav
-ffmpeg -v error -y -framerate 30 -i /tmp/sp/frames/%05d.jpg -i mixed.wav -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4
+ffmpeg -v error -y -framerate 30 -i /tmp/sp/frames/%05d.jpg -i mixed.wav -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -af apad -t 43.4 -c:a aac -b:a 192k -movflags +faststart final.mp4
 echo built
