@@ -44,8 +44,12 @@ BPM=120;b=60/BPM
 # intro pad 0-3.2 : low drone
 t=np.arange(int(M(3.2)*SR))/SR;pad=(np.sin(2*np.pi*55*t)+.5*np.sin(2*np.pi*110.3*t))*np.minimum(1,t/1.5)*.12
 put(pad,0)
-for tt,f in [(.44,880),(1.29,880),(2.43,1320)]: put(beep(f,.35 if f==880 else .7),tt)
-put(whoosh(1.2,rev=True,g=.35),2.0)
+def sq(f,d,g):
+    n=int(d*SR);t=np.arange(n)/SR;x=np.sign(np.sin(2*np.pi*f*t))*.6+np.sin(2*np.pi*f*2*t)*.25
+    return x*np.minimum(1,t/.002)*np.minimum(1,(d-t)/.01)*g
+for tt in [.44,1.29,2.43]: put(sq(1000,.16,.32),tt); put(kick(),tt,.7)
+put(sq(2000,.42,.30),1.9,raw=True)
+
 put(impact(),3.2)
 # groove 3.2 -> 42.6
 notes=[55,55,65.4,49]
