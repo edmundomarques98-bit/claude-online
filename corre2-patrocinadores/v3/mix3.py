@@ -10,7 +10,7 @@ for i,(a,b,d) in enumerate(PL['segs']):
     F+=f'[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,atempo={K},afade=t=in:d=0.015,afade=t=out:st={max(0,L-0.03):.3f}:d=0.03{fx},adelay={int(d*1000)}:all=1[s{i}];'
     M+=f'[s{i}]'
 n=len(PL['segs'])-1
-subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/sp/v3/vo.wav','-filter_complex',f'{F}{M}amix=inputs={n}:normalize=0,apad=whole_dur={END},atrim=0:{END}[v]','-map','[v]','/tmp/sp/v3/vo_placed.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/sp/v3/vo.wav','-filter_complex',f'{F}anullsrc=r=44100:cl=mono,atrim=0:{END}[z];[z]{M}amix=inputs={n+1}:normalize=0:duration=first,apad=whole_dur={END},atrim=0:{END}[v]','-map','[v]','/tmp/sp/v3/vo_placed.wav'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/sp/v3/vo_placed.wav','-i','/tmp/sp/v3/music.wav','-filter_complex',
  '[0:a]highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=5:release=120,volume=1.6,asplit[v1][v2];[1:a]volume=0.55[m];[m][v2]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[md];[v1][md]amix=inputs=2:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[o]',
  '-map','[o]','-ar','44100','-ac','2','/tmp/sp/v3/mixed.wav'],check=True)
