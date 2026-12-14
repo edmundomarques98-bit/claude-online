@@ -68,7 +68,7 @@ function bg(t){
  document.getElementById('glow').style.transform=`scale(${1+.06*Math.sin(t*.8)})`;
 }
 // ---------- text reveal helpers (ref: blur -> sharp)
-function txt(el,t,tin,tout,{dy=24,blur=26,dur=.55,sc=1.06,outDur=.35}={}){
+function txt(el,t,tin,tout,{dy=24,blur=26,dur=.35,sc=1.06,outDur=.35}={}){
  const a=eo(P(t,tin,dur));const b=tout?P(t,tout,outDur):0;
  const o=a*(1-b);const bl=blur*(1-a)+18*b;
  el.style.opacity=o.toFixed(3);
