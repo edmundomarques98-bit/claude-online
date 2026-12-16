@@ -97,7 +97,7 @@ const s3c=add(s3.e,'<div class="big tq" style="top:960px;font-size:150px">ACONTE
 // 4-6 logo screens
 const screens=[
  {a:10.25,b:14.15,lead:'quem acredita desde a',big:'LARGADA',tag:'ESTAÇÃO 01',logos:['01','02','03','04'],tw:[10.6,12.05]},
- {a:14.1,b:18.05,lead:'quem segura o ritmo',big:'COM A GENTE',tag:'ESTAÇÃO 02',logos:['05','06','07','08'],tw:[14.4,15.55]},
+ {a:14.1,b:18.05,lead:'quem segura o ritmo',big:'COM A GENTE',tag:'ESTAÇÃO 02',logos:['05','06','07','08','14'],tw:[14.4,15.55]},
  {a:18.0,b:22.15,lead:'quem empurra até a',big:'ÚLTIMA ESTAÇÃO',tag:'ESTAÇÃO 03',logos:['09','10','11','12','13'],tw:[18.2,19.5]},
 ];
 screens.forEach((c,si)=>{
@@ -160,7 +160,7 @@ const s10b=add(s10.e,'<div class="big" style="top:730px;font-size:150px">BORA FA
 const s10c=add(s10.e,'<div class="big tq" style="top:880px;font-size:150px">ACONTECER</div>');
 const s10p=add(s10.e,'<div class="pill" style="top:1120px">OBRIGADO, PARCEIROS</div>');
 const rows=[0,1].map(r=>{const e=add(s10.e,`<div class="abs" style="left:0;top:${1290+r*250}px;height:220px;white-space:nowrap"></div>`);
- const ids=r==0?['01','02','03','04','05','06','07']:['08','09','10','11','12','13','01'];
+ const ids=r==0?['01','02','03','04','05','06','07']:['08','09','10','11','12','13','14'];
  const list=[...ids,...ids];list.forEach(id=>add(e,`<div style="display:inline-block;width:210px;height:210px;margin-right:24px;border-radius:22px;overflow:hidden;border:2px solid rgba(0,240,245,.45)"><img src="a/${id}.png" style="width:100%;height:100%"></div>`));return {e,r}});
 
 function vis(s,t){const fi=P(t,s.a,.25),fo=1-P(t,s.b-.25,.25);const o=Math.min(fi,fo);s.e.style.display=(t<s.a||t>s.b)?'none':'block';s.e.style.opacity=o}
